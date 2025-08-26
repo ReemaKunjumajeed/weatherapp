@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            background-image: url("{{ image_url }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .overlay {
+            background-color: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .weather-box {
+            background-color: rgba(0,0,0,0.7);
+            padding: 20px;
+            margin: 40px auto;
+            width: 400px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        h2, h3, p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="weather-box">
+            <h1>Weather App</h1>
+            <form method="get">
+                <input type="text" name="city" placeholder="Enter city name" required>
+                <button type="submit">Search</button>
+            </form>
+
+            {% if weather.city %}
+                <h2>{{ weather.city }}</h2>
+                <p><b>Local Time:</b> {{ weather.localtime }}</p>
+                <img src="{{ weather.icon }}" alt="Weather icon"><br>
+                <h3>{{ weather.condition }}</h3>
+                <p><b>Temperature:</b> {{ weather.temperature }}°C</p>
+                <p><b>Feels Like:</b> {{ weather.feelslike }}°C</p>
+                <p><b>Humidity:</b> {{ weather.humidity }}%</p>
+                <p><b>Wind Speed:</b> {{ weather.wind_speed }} km/h</p>
+            {% else %}
+                <h3>Enter a city to get weather info</h3>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
