@@ -55,7 +55,7 @@ ROOT_URLCONF = 'weatherproject.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR/ ' weatherapp '/ ' templates '],
+        'DIRS': [BASE_DIR/ 'weatherapp'/ 'templates'],
         
         'APP_DIRS': True,
         'OPTIONS': {
